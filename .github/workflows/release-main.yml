@@ -113,7 +113,7 @@ jobs:
       matrix: ${{ steps.meta.outputs.matrix }}
       target-from-tauri-dir: ${{ steps.meta.outputs.target-from-tauri-dir }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           persist-credentials: false
       - id: meta
@@ -227,18 +227,20 @@ jobs:
       # One target folder at the repository root, whatever the app's layout.
       CARGO_TARGET_DIR: ${{ github.workspace }}/target
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           persist-credentials: false
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           repository: snds/app-updates
           ref: ${{ inputs.kit-ref }}
           path: ${{ env.KIT_DIR }}
           persist-credentials: false
       - name: Stamp the version
-        run: ${{ matrix.python }} "$KIT_DIR/release/stamp-version.py" "$VERSION" "$TAURI_DIR"
-      - uses: dtolnay/rust-toolchain@stable
+        run: ${MATRIX_PYTHON} "$KIT_DIR/release/stamp-version.py" "$VERSION" "$TAURI_DIR"
+        env:
+          MATRIX_PYTHON: ${{ matrix.python }}
+      - uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable
       - name: Rust targets (inside the app, so its rust-toolchain.toml applies)
         if: matrix.rust-targets != ''
         working-directory: ${{ inputs.tauri-dir }}
@@ -386,10 +388,10 @@ jobs:
       PUBLISH: ${{ needs.meta.outputs.publish }}
       TAURI_DIR: ${{ inputs.tauri-dir }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           persist-credentials: false
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           repository: snds/app-updates
           ref: ${{ inputs.kit-ref }}
