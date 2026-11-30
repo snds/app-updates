@@ -4,7 +4,7 @@
 name: Tag version
 
 on:
-  workflow_run:
+  workflow_run: # zizmor: ignore[dangerous-triggers] reviewed by Sean 2026-11-30, revisit by 2027-05-29: the job runs only for a push to this repo's own main (checked below) and only creates a missing tag
     workflows: [CI]
     types: [completed]
     branches: [main]
