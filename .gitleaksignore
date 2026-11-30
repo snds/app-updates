@@ -1,0 +1,5 @@
+# Findings checked by hand and found to be test or demo values, never real credentials.
+# Each group says why. A real secret is never listed here: it is revoked and rotated instead.
+
+# A test PUBLIC signing key; nothing secret (audit 2026-11-30).
+4145097ebbd5aca8121b0c7048f163f6bdeb2018:server-engine/tests/fixtures/tauri-signer-test.pub:generic-api-key:1
