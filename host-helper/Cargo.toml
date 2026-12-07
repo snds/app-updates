@@ -2,7 +2,7 @@
 name = "snds-app-updates-host-helper"
 version = "0.1.0"
 edition = "2024"
-rust-version = "1.90"
+rust-version = "1.92"
 license = "Apache-2.0"
 description = "The restart helper for a Docker host: one-click Update and Reload for snds servers, limited to an allow-list, with HMAC-signed requests. Also the client the servers call it with."
 repository = "https://github.com/snds/app-updates"
