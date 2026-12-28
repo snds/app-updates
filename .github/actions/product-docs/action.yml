@@ -1,4 +1,4 @@
-# The shared check for guides. A project's workflow runs it pinned to a workspace commit.
+# The shared check for guides. A project's workflow runs it pinned to a commit of the public copy.
 # The runner downloads the workspace tree at that commit, so the rules are the reviewed ones.
 name: product-docs
 description: Shows version history, notes between the makers, and missing parts in the guide text a change adds. Findings are warnings and never fail the run.

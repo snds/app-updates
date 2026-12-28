@@ -1,5 +1,5 @@
 # The shared review and security harness. Every engineering project's thin caller workflow
-# (rendered by `09-tools/review-harness.py wire`) runs this action, pinned to a workspace commit.
+# (rendered by `09-tools/review-harness.py wire`) runs this action, pinned to a commit of the public copy.
 # Policy, tool versions, digests and rule sets live in 02-shared-references/review-harness.json.
 # The runner downloads the whole workspace tree at the pinned commit, so the tool and manifest
 # below are the exact reviewed versions; nothing is fetched from the workspace's live branch.
