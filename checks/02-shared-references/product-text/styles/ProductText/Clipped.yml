@@ -1,0 +1,26 @@
+# A sentence with its noun or its subject cut off, the way agents take notes: "Each keeps its repo."
+extends: existence
+message: "'%s' leaves out what it is about. Name the thing."
+level: error
+nonword: true
+tokens:
+  - '(?:^|(?<=[.!?] ))(?:Each|Ones|One|Those) (?:already|keeps?|runs?|goes|stays?|made|filed|added|started|kept)\b'
+  - '^(?:Made|Tried|Kept|Written|Taken|Built|Sent|Picked) (?:on|in|by|from|with|top|here)\b(?=[^\n]*[.!?])'
+
+tests:
+  - name: fires
+    input: |
+      Add them to the sidebar. Each keeps its repo and notes.
+
+      Made on GitHub, with a README.
+    want: |
+      1:26:ProductText.Clipped:'Each keeps' leaves out what it is about. Name the thing.
+      3:1:ProductText.Clipped:'Made on' leaves out what it is about. Name the thing.
+  - name: clean
+    input: |
+      Each project keeps its own repo and notes.
+
+      Made by Ana
+
+      One quote at a time is allowed.
+    want: ""

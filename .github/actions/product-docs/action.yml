@@ -1,0 +1,18 @@
+# The shared check for guides. A project's workflow runs it pinned to a workspace commit.
+# The runner downloads the workspace tree at that commit, so the rules are the reviewed ones.
+name: product-docs
+description: Shows version history, notes between the makers, and missing parts in the guide text a change adds. Findings are warnings and never fail the run.
+runs:
+  using: composite
+  steps:
+    - name: Install the pinned Vale (digest-verified)
+      shell: bash
+      env:
+        PD_TOOL: ${{ github.action_path }}/../../../checks/09-tools/product-docs-check.py
+      run: python3 "$PD_TOOL" --install
+    - name: Read the guide text this change adds
+      shell: bash
+      env:
+        PD_TOOL: ${{ github.action_path }}/../../../checks/09-tools/product-docs-check.py
+        PD_BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+      run: python3 "$PD_TOOL" --repo "$GITHUB_WORKSPACE" --base "$PD_BASE"

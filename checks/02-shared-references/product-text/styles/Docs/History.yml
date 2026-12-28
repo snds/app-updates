@@ -1,0 +1,31 @@
+# Version history in a guide. A reader needs what is true now; the changelog keeps the rest.
+extends: existence
+message: "'%s' is history. Say what is true now, and keep the change in the changelog."
+level: warning
+ignorecase: true
+nonword: true
+tokens:
+  - '\b(?:since|before|prior\s+to)\s+v?\d+\.\d+\b'
+  - '\b(?:new|added|changed|unchanged|introduced|adopted)\s+in\s+v?\d+\.\d+\b'
+  - '\bv?\d+\.\d+\s+added\b'
+  - '\b(?:began\s+as|used\s+to\s+be|(?:was|were)\s+(?:called|renamed|restyled)|went\s+from)\b'
+  - '\b20\d\d-\d\d(?:-\d\d)?\b'
+
+tests:
+  - name: fires
+    input: |
+      Since 1.1 the theme is generic.
+
+      Most parts began as copies.
+
+      Measured on 2026-11-14.
+    want: |
+      1:1:Docs.History:'Since 1.1' is history. Say what is true now, and keep the change in the changelog.
+      3:12:Docs.History:'began as' is history. Say what is true now, and keep the change in the changelog.
+      5:13:Docs.History:'2026-11-14' is history. Say what is true now, and keep the change in the changelog.
+  - name: clean
+    input: |
+      Deprecated: use the new size instead. A badge can be used to show a count.
+
+      Text needs a contrast of 4.5 to 1 before it passes.
+    want: ""

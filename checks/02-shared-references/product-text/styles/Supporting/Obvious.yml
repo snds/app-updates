@@ -1,0 +1,31 @@
+# An instruction the control already gives by being there.
+extends: existence
+message: "'%s' says what the control already shows. Would the reader miss it?"
+level: warning
+ignorecase: true
+nonword: true
+tokens:
+  - '^(?:Say|Pick|Choose|Select) (?:what|where|which)\b'
+  - '^(?:Pick|Choose|Select) (?:an?|one|the) \w+ to\b'
+  - '^(?:Type|Enter|Write) (?:here|your|the)\b'
+  - '^Try (?:another|fewer|different)\b'
+  - '^(?:Click|Tap|Press) \w+ to\b'
+
+tests:
+  - name: fires
+    input: |
+      Choose where the report goes.
+
+      Enter your name.
+
+      Click Save to save.
+    want: |
+      1:1:Supporting.Obvious:'Choose where' says what the control already shows. Would the reader miss it?
+      3:1:Supporting.Obvious:'Enter your' says what the control already shows. Would the reader miss it?
+      5:1:Supporting.Obvious:'Click Save to' says what the control already shows. Would the reader miss it?
+  - name: clean
+    input: |
+      Pick a folder that syncs if you want it on other computers.
+
+      Use the code from your bank's app.
+    want: ""

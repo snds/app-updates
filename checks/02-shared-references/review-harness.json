@@ -1,0 +1,451 @@
+{
+  "$comment": "The one review and security harness for every engineering project (framework 16, Scan in CI). Edit here, then run `python3 09-tools/review-harness.py check`. Project repos carry only the thin caller workflow that `review-harness.py wire` renders; every tool, version, digest, rule set, trigger and policy lives in this file. Digests are pinned with `review-harness.py pin <tool>`; a tool with an empty digest refuses to install. Personal and workspace repos only: employer repos never get wiring or a lane. Tools with source \"workspace\" are this repo's own stdlib scripts in 09-tools: versioned by the workspace commit, so they carry no download or digest.",
+  "schema_version": 1,
+  "profiles": {
+    "workspace": true,
+    "personal": true,
+    "employer": false,
+    "unknown": false
+  },
+  "platforms": [
+    "linux-x64",
+    "darwin-arm64",
+    "windows-x64"
+  ],
+  "tools": {
+    "gitleaks": {
+      "provides": "secret scanning (staged changes and commit ranges)",
+      "license": "MIT",
+      "source": "github-release",
+      "repo": "gitleaks/gitleaks",
+      "version": "8.30.1",
+      "tag": "v{version}",
+      "bin": "gitleaks",
+      "assets": {
+        "linux-x64": {
+          "file": "gitleaks_{version}_linux_x64.tar.gz",
+          "archive": "tar.gz",
+          "member": "gitleaks",
+          "sha256": "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb"
+        },
+        "darwin-arm64": {
+          "file": "gitleaks_{version}_darwin_arm64.tar.gz",
+          "archive": "tar.gz",
+          "member": "gitleaks",
+          "sha256": "b40ab0ae55c505963e365f271a8d3846efbc170aa17f2607f13df610a9aeb6a5"
+        },
+        "windows-x64": {
+          "file": "gitleaks_{version}_windows_x64.zip",
+          "archive": "zip",
+          "member": "gitleaks.exe",
+          "sha256": "d29144deff3a68aa93ced33dddf84b7fdc26070add4aa0f4513094c8332afc4e"
+        }
+      }
+    },
+    "opengrep": {
+      "provides": "SAST (static analysis for risky code patterns)",
+      "license": "LGPL-2.1",
+      "source": "github-release",
+      "repo": "opengrep/opengrep",
+      "version": "1.33.1",
+      "tag": "v{version}",
+      "bin": "opengrep",
+      "assets": {
+        "linux-x64": {
+          "file": "opengrep_manylinux_x86",
+          "archive": "none",
+          "sha256": "46e8133cc490f9f50518061590ce2f6be5a08afaeda034471c0ceda4b3899808"
+        },
+        "darwin-arm64": {
+          "file": "opengrep_osx_arm64",
+          "archive": "none",
+          "sha256": "a17c1881bb40e3214266a7a291cf4f2ae3bc56c1715628b5712d2ec816bc3e2d"
+        },
+        "windows-x64": {
+          "file": "opengrep_windows_x86.exe",
+          "archive": "none",
+          "sha256": "132e606e071bdd3928286fddc893198a6106a90820d46e21197e0ace1a23e0c1"
+        }
+      }
+    },
+    "osv-scanner": {
+      "provides": "dependency vulnerability scanning against the public OSV database",
+      "license": "Apache-2.0",
+      "source": "github-release",
+      "repo": "google/osv-scanner",
+      "version": "2.7.1",
+      "tag": "v{version}",
+      "bin": "osv-scanner",
+      "assets": {
+        "linux-x64": {
+          "file": "osv-scanner_linux_amd64",
+          "archive": "none",
+          "sha256": "fb7dab19a8bd9bbe5c3189f09d4b7ee1820c9553a23bac202648a56efd2f6ee8"
+        },
+        "darwin-arm64": {
+          "file": "osv-scanner_darwin_arm64",
+          "archive": "none",
+          "sha256": "b22c02877a811c8f78956e8643efa554932b7378f590d13f8e97d4e9448a29f3"
+        },
+        "windows-x64": {
+          "file": "osv-scanner_windows_amd64.exe",
+          "archive": "none",
+          "sha256": "7121dcf420aefbbf89a7f0050c4d3094e079ff93afd334dfc96f16b02ec85800"
+        }
+      }
+    },
+    "zizmor": {
+      "provides": "GitHub Actions workflow security audit",
+      "license": "MIT",
+      "source": "pypi-wheel",
+      "package": "zizmor",
+      "version": "1.33.1",
+      "bin": "zizmor",
+      "assets": {
+        "linux-x64": {
+          "file": "zizmor-{version}-py3-none-manylinux_2_28_x86_64.whl",
+          "url": "https://files.pythonhosted.org/packages/49/bf/89961bcb9034e7c25af39f6e9d65d37eff9314b49034c2e2bb70ae42d818/zizmor-1.33.1-py3-none-manylinux_2_28_x86_64.whl",
+          "archive": "wheel",
+          "member": "zizmor-{version}.data/scripts/zizmor",
+          "sha256": "49eb92a95347e7da58c3123e4d5b297dbb6fe8ecc328e9db68df14c08e25e151"
+        },
+        "darwin-arm64": {
+          "file": "zizmor-{version}-py3-none-macosx_11_0_arm64.whl",
+          "url": "https://files.pythonhosted.org/packages/e1/fa/6e0fe9169c5675614767b120a0d34f42c30f7858beb3b2121d9fd798275d/zizmor-1.33.1-py3-none-macosx_11_0_arm64.whl",
+          "archive": "wheel",
+          "member": "zizmor-{version}.data/scripts/zizmor",
+          "sha256": "eaaeb5c4c4947fe4a29d69e90f45cd31bd68a7cb99f3171e4d32199761cb8aba"
+        },
+        "windows-x64": {
+          "file": "zizmor-{version}-py3-none-win_amd64.whl",
+          "url": "https://files.pythonhosted.org/packages/35/ee/24f1d8f12ea4df22658978dfbe3d6cdfb01b5420f17a56c1735130f6342f/zizmor-1.33.1-py3-none-win_amd64.whl",
+          "archive": "wheel",
+          "member": "zizmor-{version}.data/scripts/zizmor.exe",
+          "sha256": "1ebbb1111f5d98e6d0a3643afed1d808f880c7b7cbe671b0d08f37a26f0b7b0b"
+        }
+      }
+    },
+    "agent-setup-scan": {
+      "provides": "agent setup audit: MCP server lists, agent settings, hooks, skills and instruction files",
+      "license": "workspace",
+      "source": "workspace",
+      "script": "agent-setup-scan.py",
+      "version": "in-tree",
+      "bin": "agent-setup-scan.py"
+    },
+    "new-deps-check": {
+      "provides": "new-dependency guard: a package the change adds must exist on its registry and be at least 30 days old",
+      "license": "workspace",
+      "source": "workspace",
+      "script": "new-deps-check.py",
+      "version": "in-tree",
+      "bin": "new-deps-check.py"
+    },
+    "pictures-check": {
+      "provides": "pictures shown on a pull request that changes how screens look",
+      "license": "workspace",
+      "source": "workspace",
+      "script": "pictures-check.py",
+      "version": "in-tree",
+      "bin": "pictures-check.py"
+    },
+    "vale": {
+      "provides": "prose linter: runs the shared product text rules in 02-shared-references/product-text",
+      "license": "MIT",
+      "source": "github-release",
+      "repo": "vale-cli/vale",
+      "version": "3.33.2",
+      "tag": "v{version}",
+      "bin": "vale",
+      "assets": {
+        "linux-x64": {
+          "file": "vale_{version}_Linux_64-bit.tar.gz",
+          "archive": "tar.gz",
+          "member": "vale",
+          "sha256": "ef04b950da574cc8eda6bc51293e49efae84026a6a8df7928a7f8ca0333af706"
+        },
+        "darwin-arm64": {
+          "file": "vale_{version}_macOS_arm64.tar.gz",
+          "archive": "tar.gz",
+          "member": "vale",
+          "sha256": "a233d15282f7853ec3ffe6803ba6343e9c1278446e899a755cc4b01fe44b017e"
+        },
+        "windows-x64": {
+          "file": "vale_{version}_Windows_64-bit.zip",
+          "archive": "zip",
+          "member": "vale.exe",
+          "sha256": "ea161253a39e6a05c4d2fe3989a55e6a7b65248db5e4efff6eb2dfe53a915bb5"
+        }
+      }
+    },
+    "typescript": {
+      "provides": "the TypeScript parser, used by product-text-strings.cjs to find on-screen text; run with the machine's own Node",
+      "license": "Apache-2.0",
+      "source": "npm-tarball",
+      "package": "typescript",
+      "version": "5.9.3",
+      "bin": "typescript.js",
+      "assets": {
+        "linux-x64": {
+          "file": "typescript-{version}.tgz",
+          "archive": "tar.gz",
+          "member": "package/lib/typescript.js",
+          "sha256": "10e108c9cf7d5f2879053dff18515fb405abf2ccef63eaaf017d9c571687a1d3"
+        },
+        "darwin-arm64": {
+          "file": "typescript-{version}.tgz",
+          "archive": "tar.gz",
+          "member": "package/lib/typescript.js",
+          "sha256": "10e108c9cf7d5f2879053dff18515fb405abf2ccef63eaaf017d9c571687a1d3"
+        },
+        "windows-x64": {
+          "file": "typescript-{version}.tgz",
+          "archive": "tar.gz",
+          "member": "package/lib/typescript.js",
+          "sha256": "10e108c9cf7d5f2879053dff18515fb405abf2ccef63eaaf017d9c571687a1d3"
+        }
+      }
+    },
+    "product-text-check": {
+      "provides": "new and changed on-screen sentences: listed for a person, and checked for working language",
+      "license": "workspace",
+      "source": "workspace",
+      "script": "product-text-check.py",
+      "version": "in-tree",
+      "bin": "product-text-check.py"
+    }
+  },
+  "rules": {
+    "opengrep": {
+      "repo": "opengrep/opengrep-rules",
+      "commit": "f1d2b562b414783763fd02a6ed2736eaed622efa",
+      "license": "LGPL-2.1",
+      "severity": [
+        "ERROR"
+      ],
+      "keep": {
+        "$comment": "Blocking SAST runs only high-signal security rules: a rule file is kept when its path has a 'security' folder and no 'audit' folder. Audit, best-practice and correctness rules are advisory by design and flag every subprocess call; run them by hand with `opengrep scan --config` when wanted.",
+        "require_part": "security",
+        "exclude_parts": [
+          "audit"
+        ]
+      },
+      "languages": {
+        "python": {
+          "extensions": [
+            ".py"
+          ],
+          "paths": [
+            "python"
+          ]
+        },
+        "javascript": {
+          "extensions": [
+            ".js",
+            ".jsx",
+            ".mjs",
+            ".cjs",
+            ".vue"
+          ],
+          "paths": [
+            "javascript"
+          ]
+        },
+        "typescript": {
+          "extensions": [
+            ".ts",
+            ".tsx"
+          ],
+          "paths": [
+            "typescript",
+            "javascript"
+          ]
+        },
+        "go": {
+          "extensions": [
+            ".go"
+          ],
+          "paths": [
+            "go"
+          ]
+        },
+        "rust": {
+          "extensions": [
+            ".rs"
+          ],
+          "paths": [
+            "rust"
+          ]
+        },
+        "bash": {
+          "extensions": [
+            ".sh",
+            ".bash"
+          ],
+          "paths": [
+            "bash"
+          ]
+        }
+      }
+    }
+  },
+  "checks": {
+    "secrets": {
+      "tool": "gitleaks",
+      "scope": "commits",
+      "blocking": true,
+      "why": "A leaked key cannot be un-leaked; this is the one check that runs on every commit."
+    },
+    "workflows": {
+      "tool": "zizmor",
+      "scope": "touched-files",
+      "paths": [
+        ".github/workflows/*.yml",
+        ".github/workflows/*.yaml",
+        ".github/actions/*/action.yml",
+        ".github/actions/*/action.yaml"
+      ],
+      "min_severity": "medium",
+      "blocking": true,
+      "why": "Workflows hold the repo's tokens; the March 2026 Trivy attack spread through unpinned actions."
+    },
+    "sast": {
+      "tool": "opengrep",
+      "scope": "touched-files",
+      "blocking": true,
+      "why": "Flags injection, unsafe deserialisation and similar patterns in the code a change touches."
+    },
+    "dependencies": {
+      "tool": "osv-scanner",
+      "scope": "whole-repo-when-touched",
+      "paths": [
+        "package.json",
+        "package-lock.json",
+        "pnpm-lock.yaml",
+        "yarn.lock",
+        "bun.lock",
+        "requirements*.txt",
+        "pyproject.toml",
+        "poetry.lock",
+        "uv.lock",
+        "Pipfile.lock",
+        "Cargo.toml",
+        "Cargo.lock",
+        "go.mod",
+        "go.sum",
+        "Gemfile.lock",
+        "composer.lock"
+      ],
+      "blocking": true,
+      "why": "A change that adds or bumps a dependency must not bring a known vulnerability in."
+    },
+    "agent-setup": {
+      "tool": "agent-setup-scan",
+      "scope": "touched-files",
+      "blocking": true,
+      "why": "Agent settings, MCP servers, hooks and skills run with your permissions; a bypass switch, an unpinned server or a hidden instruction is as dangerous as a leaked key."
+    },
+    "new-deps": {
+      "tool": "new-deps-check",
+      "scope": "manifests-when-touched",
+      "paths": [
+        "package.json",
+        "requirements*.txt",
+        "pyproject.toml"
+      ],
+      "min_age_days": 30,
+      "blocking": true,
+      "why": "Agents invent package names and attackers register them; a name that does not exist, or was born this month, is refused before it is installed anywhere."
+    },
+    "pictures": {
+      "tool": "pictures-check",
+      "scope": "touched-files",
+      "blocking": true,
+      "why": "A reviewer cannot approve a look they never saw. A project opts in by naming its picture paths in .design-harness.json; a PR touching them needs a Pictures section with images, a link, or none: and a reason."
+    },
+    "product-text": {
+      "tool": "product-text-check",
+      "scope": "touched-files",
+      "blocking": true,
+      "why": "Agents put the words they use with each other on screens. A project opts in by naming its text folders in .design-harness.json; only text the change adds or edits is checked."
+    }
+  },
+  "triggers": {
+    "pre-commit": {
+      "how": "the git lanes (git_lanes.py, workspace and personal lanes) run `review-harness.py run --mode staged` on every commit",
+      "checks": [
+        "secrets",
+        "workflows",
+        "agent-setup"
+      ],
+      "missing_tool": "notice"
+    },
+    "ci": {
+      "how": "the shared composite action .github/actions/review-harness runs `review-harness.py run --mode ci` on every pull request and push to the default branch",
+      "checks": [
+        "secrets",
+        "workflows",
+        "sast",
+        "dependencies",
+        "agent-setup",
+        "new-deps",
+        "pictures",
+        "product-text"
+      ],
+      "missing_tool": "fail"
+    },
+    "full": {
+      "how": "on demand: `review-harness.py run --mode full --repo <dir>` scans the whole tree and all history, report-first before wiring a repo",
+      "checks": [
+        "secrets",
+        "workflows",
+        "sast",
+        "dependencies",
+        "agent-setup",
+        "new-deps"
+      ],
+      "missing_tool": "fail"
+    }
+  },
+  "agent_review": {
+    "$comment": "What an AI review does, stated without naming any agent, model or vendor command. Which agent and model run a job, and how a person picks one for ongoing or ad-hoc runs, belongs to the runner: Warpcore's task picker, routed by 02-shared-references/model-routing.md. These jobs never block a merge; the rule-based checks above do.",
+    "runner": "warpcore",
+    "jobs": [
+      {
+        "id": "security-review",
+        "when": [
+          "before-pr",
+          "on-demand"
+        ],
+        "input": "the change since the base branch",
+        "asks": "Find security defects the change introduces: injection, auth and access gaps, secrets handling, unsafe deserialisation, risky dependencies and workflow permissions. Say what is exploitable and how.",
+        "effort_tier": 2,
+        "output": "findings, each with file, line, severity and a suggested fix",
+        "blocking": false
+      },
+      {
+        "id": "code-review",
+        "when": [
+          "before-pr",
+          "on-demand"
+        ],
+        "input": "the change since the base branch",
+        "asks": "Find correctness bugs, missed edge cases and broken contracts in the change, highest confidence first.",
+        "effort_tier": 2,
+        "output": "findings, each with file, line, severity and a suggested fix",
+        "blocking": false
+      }
+    ]
+  },
+  "actions": {
+    "actions/checkout": {
+      "version": "v7.0.1",
+      "sha": "3d3c42e5aac5ba805825da76410c181273ba90b1"
+    }
+  },
+  "wiring": {
+    "workflow_path": ".github/workflows/review-harness.yml",
+    "action": "snds/app-updates/.github/actions/review-harness",
+    "wired_repos": []
+  }
+}

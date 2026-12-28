@@ -1,0 +1,32 @@
+# The shared checks in checks/ run on this repo from its own tree, so a new copy is tried here before
+# any project pins it. Projects run the same action, pinned to a commit of this repo.
+name: Shared checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  review-harness:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: The copy passes its own tests
+        run: |
+          python3 checks/09-tools/review-harness.py check
+          python3 checks/09-tools/review-harness.py --self-test
+      - uses: ./.github/actions/review-harness
+      # After the action, which installs the pinned Vale and TypeScript that the examples need.
+      - name: The text rules pass their saved examples
+        run: |
+          python3 checks/09-tools/product-text-check.py --self-test --need-tools
+          python3 checks/09-tools/product-docs-check.py --self-test --need-tools
+      - uses: ./.github/actions/product-docs

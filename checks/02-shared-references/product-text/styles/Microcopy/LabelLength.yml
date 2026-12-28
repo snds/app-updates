@@ -1,0 +1,24 @@
+# A label is read at a glance. Past five words it's a sentence, and it
+# wraps or truncates on a narrow screen and in longer languages.
+extends: occurrence
+message: "%d words in a label. Keep it to five or fewer, and move the rest to help text."
+link: https://learn.microsoft.com/en-us/windows/apps/design/style/writing-style
+level: suggestion
+scope: label
+max: 5
+token: '\b\w+\b'
+
+tests:
+  - name: fires
+    format: json
+    view: I18n
+    input: |
+      {"exportButton": "Export all of your project files as a single archive"}
+    want: |
+      1:19:Microcopy.LabelLength:10 words in a label. Keep it to five or fewer, and move the rest to help text.
+  - name: clean
+    format: json
+    view: I18n
+    input: |
+      {"exportButton": "Export project", "help": "Export all of your project files as a single archive."}
+    want: ""

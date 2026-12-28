@@ -1,0 +1,26 @@
+# A sentence that starts at its verb, so nothing says what stops, runs or waits.
+# Short labels ("Needs you", "Runs with") are fine, so it takes an end mark or four words.
+extends: existence
+message: "'%s' has no subject. Say what does this."
+level: error
+nonword: true
+tokens:
+  - '^(?:Stops|Starts|Runs|Uses|Keeps|Sends|Waits|Works|Goes|Stays|Needs|Asks|Picks|Takes|Gets|Makes|Moves|Saves|Checks|Reads|Writes|Opens|Closes|Holds|Falls|Tries|Comes|Ends|Pauses)\b(?=[^\n]*[.!?]|(?:[ ][^\s]+){3})'
+
+tests:
+  - name: fires
+    input: |
+      Stops at the cap.
+
+      Runs every morning.
+    want: |
+      1:1:ProductText.NoSubject:'Stops' has no subject. Say what does this.
+      3:1:ProductText.NoSubject:'Runs' has no subject. Say what does this.
+  - name: clean
+    input: |
+      The task stops when it reaches your spending limit.
+
+      Needs you
+
+      Runs with
+    want: ""

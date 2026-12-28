@@ -1,0 +1,22 @@
+# An empty result that stops at "none". Say what is missing and what to do.
+extends: existence
+message: "'%s' doesn't say what is missing."
+level: error
+nonword: true
+tokens:
+  - '^(?:No|None) (?:match|matches|results?|items?|data)\.'
+  - '^None\.'
+
+tests:
+  - name: fires
+    input: |
+      No match. Edit the task to pick again.
+
+      None.
+    want: |
+      1:1:ProductText.BareNone:'No match.' doesn't say what is missing.
+      3:1:ProductText.BareNone:'None.' doesn't say what is missing.
+  - name: clean
+    input: |
+      No invoices match that name. Try a customer or a date.
+    want: ""

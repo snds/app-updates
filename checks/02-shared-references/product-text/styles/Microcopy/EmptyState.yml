@@ -1,0 +1,24 @@
+# An empty state that only says it's empty. Say why, and give the next
+# step: "No invoices yet. Create one to bill a client."
+extends: existence
+message: "'%s' says nothing is here but not what to do. Add the next step."
+link: https://www.nngroup.com/articles/empty-state-interface-design/
+level: suggestion
+nonword: true
+raw:
+  - '(?i)^\s*(?:no (?:data|results?|items?|records?|entries|content)(?: found| available| to (?:show|display))?|nothing (?:here|to (?:show|display|see))(?: yet)?|empty|no data available)[.!]?\s*$'
+
+tests:
+  - name: fires
+    format: json
+    view: I18n
+    input: |
+      {"invoices": {"empty": "No data"}}
+    want: |
+      1:25:Microcopy.EmptyState:'No data' says nothing is here but not what to do. Add the next step.
+  - name: clean
+    format: json
+    view: I18n
+    input: |
+      {"invoices": {"empty": "No invoices yet. Create one to bill a client."}}
+    want: ""

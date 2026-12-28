@@ -1,0 +1,25 @@
+# Exclamation marks are for the rare moment that earns one. In routine
+# messages they shout, and next to an error they read as alarm.
+extends: existence
+message: "Use exclamation marks sparingly; a period is usually enough."
+link: https://learn.microsoft.com/en-us/style-guide/punctuation/exclamation-points
+level: suggestion
+nonword: true
+action:
+  name: replace
+  params:
+    - '.'
+tokens:
+  - '(?<=\w)!+(?=\s|$)'
+
+tests:
+  - name: fires
+    input: |
+      Welcome back! Your changes are saved!
+    want: |
+      1:13:Microcopy.Exclamation:Use exclamation marks sparingly; a period is usually enough.
+      1:37:Microcopy.Exclamation:Use exclamation marks sparingly; a period is usually enough.
+  - name: clean
+    input: |
+      Welcome back. Your changes are saved. Is it `x != y`?
+    want: ""

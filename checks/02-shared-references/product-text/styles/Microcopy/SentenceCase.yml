@@ -1,0 +1,33 @@
+# Buttons, menu items, tabs, and titles are sentence case: only the first
+# word and proper nouns are capitalized. It reads faster and translates cleanly.
+extends: capitalization
+message: "Use sentence case for labels: '%s' should be '%s'."
+link: https://learn.microsoft.com/en-us/style-guide/capitalization
+level: warning
+scope: label
+match: $sentence
+exceptions:
+  - OK
+indicators:
+  - ':'
+action:
+  name: replace
+
+tests:
+  - name: button in JSON
+    format: json
+    view: I18n
+    input: |
+      {"saveButton": "Save Changes"}
+    want: |
+      1:17:Microcopy.SentenceCase:Use sentence case for labels: 'Save Changes' should be 'Save changes'.
+  - name: bold in Markdown is not a label
+    input: |
+      Select **Create New Project**.
+    want: ""
+  - name: clean
+    format: json
+    view: I18n
+    input: |
+      {"saveButton": "Save changes", "intro": "Your Account Is Ready"}
+    want: ""

@@ -1,0 +1,30 @@
+# Instructions in an interface are expected, not requested. "Please" adds a
+# word and, in an error, can read as impatience.
+extends: existence
+message: "Drop 'please' and start with what to do."
+link: https://learn.microsoft.com/en-us/style-guide/a-z-word-list-term-collections/p/please
+level: suggestion
+nonword: true
+action:
+  name: edit
+  params:
+    - [regex, '^,?\s*[Pp]lease,?\s*', '']
+    - [capitalize]
+tokens:
+  - '\bPlease,?\s+\w+'
+  # The space before goes, never the one after, so no two words are joined.
+  - '\s+please\b,?(?=\s+\w)'
+  - '(?:,\s*|\s+)please\b(?=[.!?]|\s*\z)'
+
+tests:
+  - name: fires
+    input: |
+      Please enter your email. Try again later, please. If it fails, please wait.
+    want: |
+      1:1:Microcopy.Please:Drop 'please' and start with what to do.
+      1:41:Microcopy.Please:Drop 'please' and start with what to do.
+      1:63:Microcopy.Please:Drop 'please' and start with what to do.
+  - name: clean
+    input: |
+      Enter your email. Try again later. If it fails, wait.
+    want: ""

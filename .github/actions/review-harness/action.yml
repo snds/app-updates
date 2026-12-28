@@ -1,0 +1,27 @@
+# The shared review and security harness. Every engineering project's thin caller workflow
+# (rendered by `09-tools/review-harness.py wire`) runs this action, pinned to a workspace commit.
+# Policy, tool versions, digests and rule sets live in 02-shared-references/review-harness.json.
+# The runner downloads the whole workspace tree at the pinned commit, so the tool and manifest
+# below are the exact reviewed versions; nothing is fetched from the workspace's live branch.
+name: review-harness
+description: Secrets (gitleaks), workflows (zizmor), SAST (opengrep), dependencies (osv-scanner) pinned by digest in the workspace manifest, plus the in-tree agent-setup, new-deps, pictures and product-text checks.
+inputs:
+  mode:
+    description: ci (the change since the base) or full (the whole tree and all history)
+    required: false
+    default: ci
+runs:
+  using: composite
+  steps:
+    - name: Install the pinned tools (digest-verified)
+      shell: bash
+      env:
+        RH_TOOL: ${{ github.action_path }}/../../../checks/09-tools/review-harness.py
+      run: python3 "$RH_TOOL" tools --install
+    - name: Run the review harness
+      shell: bash
+      env:
+        RH_TOOL: ${{ github.action_path }}/../../../checks/09-tools/review-harness.py
+        RH_MODE: ${{ inputs.mode }}
+        RH_BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+      run: python3 "$RH_TOOL" run --mode "$RH_MODE" --repo "$GITHUB_WORKSPACE" --base "$RH_BASE" --caller ci
