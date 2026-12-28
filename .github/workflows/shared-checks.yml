@@ -19,8 +19,12 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
+      # The source is the private workspace. Change a check there and publish it, never here.
+      - name: Nobody edited the copy here
+        run: sha256sum --check --quiet --strict checks/files.sha256
       - name: The copy passes its own tests
         run: |
+          python3 checks/09-tools/local-ci-gate.py --self-test
           python3 checks/09-tools/review-harness.py check
           python3 checks/09-tools/review-harness.py --self-test
       - uses: ./.github/actions/review-harness
