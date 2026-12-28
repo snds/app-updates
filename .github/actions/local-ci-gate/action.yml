@@ -1,0 +1,31 @@
+# The local-CI gate. A workflow asks it before a job it could skip: did one of the repo owner's own
+# machines already pass this commit's checks on that system (a green `local-ci/<os>` status that the
+# owner posted)? Its output `covered` is "true" or "false", and any doubt is "false". It only reads
+# commit statuses, so the job needs `statuses: read` and nothing more.
+name: local-ci-gate
+description: Says whether a green local-ci/<os> commit status already covers this commit, so CI can skip that system's job.
+inputs:
+  os:
+    description: macos, windows or linux
+    required: true
+  sha:
+    description: The commit to ask about (default the workflow's commit)
+    required: false
+    default: ""
+outputs:
+  covered:
+    description: '"true" when a machine already passed this commit on that system'
+    value: ${{ steps.ask.outputs.covered }}
+runs:
+  using: composite
+  steps:
+    - id: ask
+      shell: bash
+      env:
+        LC_TOOL: ${{ github.action_path }}/../../../checks/09-tools/local-ci-gate.py
+        LC_OS: ${{ inputs.os }}
+        LC_SHA: ${{ inputs.sha || github.event.pull_request.head.sha || github.sha }}
+        LC_REPO: ${{ github.repository }}
+        GH_TOKEN: ${{ github.token }}
+      # A question that fails leaves `covered` false or empty, so the job it guards still runs.
+      run: python3 "$LC_TOOL" --repo "$LC_REPO" --sha "$LC_SHA" --os "$LC_OS" || true
