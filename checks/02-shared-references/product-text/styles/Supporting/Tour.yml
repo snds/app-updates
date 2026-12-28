@@ -1,0 +1,30 @@
+# Supporting text that tours the screen: it says where things will show, or what a page is.
+extends: existence
+message: "'%s' describes the screen. Would the reader miss it?"
+level: warning
+ignorecase: true
+nonword: true
+tokens:
+  - '\b(?:shows?|appears?|will (?:show|appear|be shown))(?: up)? here\b'
+  - '\bto see (?:it|them) here\b'
+  - '^(?:This|The) (?:page|screen|list|section) (?:shows|lists|lets|is)\b'
+  - '^(?:Here you can|Where (?:your|this|the)|Manage your|How \w+ (?:looks|works))\b'
+
+tests:
+  - name: fires
+    input: |
+      New ones show here.
+
+      Pick a file to see it here.
+
+      Manage your saved cards.
+    want: |
+      1:10:Supporting.Tour:'show here' describes the screen. Would the reader miss it?
+      3:13:Supporting.Tour:'to see it here' describes the screen. Would the reader miss it?
+      5:1:Supporting.Tour:'Manage your' describes the screen. Would the reader miss it?
+  - name: clean
+    input: |
+      Can't reach it now. Changes wait here.
+
+      Each invoice keeps its own number.
+    want: ""

@@ -1,0 +1,40 @@
+# Words the makers use with each other. Readers meet the result, not the mechanism.
+# "Repo" and "pull request" are not here: they are fine when they name a real one. The other rules
+# still read the sentence around them.
+extends: existence
+message: "'%s' is a word the makers use. Say what it means for the reader."
+level: error
+ignorecase: true
+tokens:
+  - 'worktrees?'
+  - 'merge[ds]?'
+  - 'commits?'
+  - 'subagents?'
+  - 'sandbox(?:es|ed)?'
+  - 'payloads?'
+  - 'backend'
+  - 'prompts'
+  - 'tokens?'
+  - '(?:train|trained|training) on'
+  - '(?:the|a) (?:cap|gate|lane|harness|run)'
+  - '(?:lands?|landed|landing)'
+
+tests:
+  - name: fires
+    input: |
+      Works in its own worktree.
+
+      Tasks never use a provider that may train on prompts.
+
+      Review before anything lands.
+    want: |
+      1:18:ProductText.TradeWords:'worktree' is a word the makers use. Say what it means for the reader.
+      3:37:ProductText.TradeWords:'train on' is a word the makers use. Say what it means for the reader.
+      3:46:ProductText.TradeWords:'prompts' is a word the makers use. Say what it means for the reader.
+      5:24:ProductText.TradeWords:'lands' is a word the makers use. Say what it means for the reader.
+  - name: clean
+    input: |
+      Works on a copy of your repo. You can open the pull request on GitHub.
+
+      Your messages are never used to improve a model.
+    want: ""

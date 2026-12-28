@@ -1,0 +1,31 @@
+# An ellipsis on a label promises another step: a dialog, a form, a choice.
+# A command that acts at once, like Save or Copy, takes none.
+extends: existence
+message: "'%s' acts at once, so it takes no ellipsis. Keep one for a label that opens another step."
+link: https://learn.microsoft.com/en-us/windows/win32/uxguide/cmd-menus
+level: suggestion
+scope: label
+nonword: true
+action:
+  name: edit
+  params:
+    - trim_right
+    - '.…'
+raw:
+  - '^\s*(?:Save|Close|Cancel|Undo|Redo|Cut|Copy|Paste|Select all|Refresh|Reload|Done|Apply|OK|Back|Next)(?:\.\.\.|…)\s*$'
+
+tests:
+  - name: fires
+    format: json
+    view: I18n
+    input: |
+      {"menu": {"save": "Save...", "copy": "Copy…"}}
+    want: |
+      1:20:Microcopy.Ellipsis:'Save...' acts at once, so it takes no ellipsis. Keep one for a label that opens another step.
+      1:39:Microcopy.Ellipsis:'Copy…' acts at once, so it takes no ellipsis. Keep one for a label that opens another step.
+  - name: clean
+    format: json
+    view: I18n
+    input: |
+      {"menu": {"save": "Save as...", "delete": "Delete...", "status": "Saving..."}}
+    want: ""

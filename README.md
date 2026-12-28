@@ -26,6 +26,9 @@ proposal, approved 2026-11-08 (U1–U6).
 | The restart helper for servers on a Docker host (one-click Update and Reload, U5), and the client the servers call it with | `host-helper/` (its own crate) | — |
 | The server update engine and the service-app shell: one service app per self-hosted product, which downloads each signed release ahead of time and installs it by hand or automatically ([the design](docs/self-hosting-service-apps.md)) | `server-engine/` (its own crate) | — |
 
+The `checks/` folder is separate from the update kit: it holds the [checks](checks/README.md) that the
+snds projects run on their pull requests.
+
 ## Using it in an app
 
 ```toml

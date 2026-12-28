@@ -1,0 +1,25 @@
+# An error message that puts the fault on the reader. Say what the input
+# needs instead: "Enter a date after today", not "You entered an invalid date".
+extends: existence
+message: "'%s' blames the reader. Say what's needed instead, such as 'Enter a date after today'."
+link: https://www.nngroup.com/articles/error-message-guidelines/
+level: warning
+ignorecase: true
+tokens:
+  - 'you (?:have )?(?:entered|typed|provided|supplied|specified|selected|chose|chosen|gave|given|used) (?:an? |the )?(?:invalid|incorrect|wrong|bad|illegal|improper)'
+  - 'you (?:failed|forgot|neglected) to'
+  - "you (?:did not|didn't) (?:enter|provide|fill in|select)"
+  - 'user error'
+  - 'your fault'
+
+tests:
+  - name: fires
+    input: |
+      You entered an invalid date. You forgot to add a name.
+    want: |
+      1:1:Microcopy.Blame:'You entered an invalid' blames the reader. Say what's needed instead, such as 'Enter a date after today'.
+      1:30:Microcopy.Blame:'You forgot to' blames the reader. Say what's needed instead, such as 'Enter a date after today'.
+  - name: clean
+    input: |
+      Enter a date after today. Add a name to save the file.
+    want: ""

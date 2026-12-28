@@ -1,0 +1,25 @@
+# A confirmation that asks whether the reader wants what they just asked
+# for. Lead with the action: "Delete this file?"
+extends: existence
+message: "Lead with the action: '%s' should be '%s'."
+link: https://www.nngroup.com/articles/confirmation-dialog/
+level: suggestion
+nonword: true
+action:
+  name: edit
+  params:
+    - [regex, '^(?:[Aa]re you sure(?: that)? you want|[Dd]o you (?:really )?want) to\s+', '']
+    - [capitalize]
+tokens:
+  - '\b(?:[Aa]re you sure(?: that)? you want|[Dd]o you (?:really )?want) to \w+'
+
+tests:
+  - name: fires
+    input: |
+      Are you sure you want to delete this file?
+    want: |
+      1:1:Microcopy.WantTo:Lead with the action: 'Are you sure you want to delete' should be 'Delete'.
+  - name: clean
+    input: |
+      Delete this file?
+    want: ""

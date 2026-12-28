@@ -1,0 +1,30 @@
+# A button says what it does. "OK", "Yes", and "Submit" make the reader go
+# back to the question to find out; "Delete file" doesn't.
+extends: existence
+message: "'%s' doesn't say what the button does. Name the action, such as 'Delete file' or 'Send invite'."
+link: https://www.nngroup.com/articles/confirmation-dialog/
+level: warning
+scope: label
+nonword: true
+raw:
+  - '^\s*(?:OK|Ok|Okay|Yes|No|Submit|Go|Proceed|Confirm)\s*$'
+
+tests:
+  - name: fires
+    format: json
+    view: I18n
+    input: |
+      {"buttons": {"confirm": "Yes", "send": "Submit"}}
+    want: |
+      1:26:Microcopy.ButtonVerb:'Yes' doesn't say what the button does. Name the action, such as 'Delete file' or 'Send invite'.
+      1:41:Microcopy.ButtonVerb:'Submit' doesn't say what the button does. Name the action, such as 'Delete file' or 'Send invite'.
+  - name: bold in Markdown is not a label
+    input: |
+      Then select **OK**.
+    want: ""
+  - name: clean
+    format: json
+    view: I18n
+    input: |
+      {"buttons": {"confirm": "Delete file", "send": "Send invite"}, "hint": "Is this OK with you?"}
+    want: ""

@@ -1,0 +1,20 @@
+# "Are you sure?" asks about the reader, not the action, and every dialog
+# asks it the same way. Ask about the action and its consequence.
+extends: existence
+message: "'%s' doesn't say what's at stake. Ask about the action, such as 'Delete 3 files?', and say what can't be undone."
+link: https://www.nngroup.com/articles/confirmation-dialog/
+level: warning
+nonword: true
+tokens:
+  - '\b[Aa]re you sure\?'
+
+tests:
+  - name: fires
+    input: |
+      Are you sure? This can't be undone.
+    want: |
+      1:1:Microcopy.AreYouSure:'Are you sure?' doesn't say what's at stake. Ask about the action, such as 'Delete 3 files?', and say what can't be undone.
+  - name: clean
+    input: |
+      Delete 3 files? You can't undo this.
+    want: ""

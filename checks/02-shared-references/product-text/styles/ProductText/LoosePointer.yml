@@ -1,0 +1,23 @@
+# Text that opens with "it" or "they" when nothing on screen has been named yet.
+# A warning, not a block: about half of what it finds reads fine in place.
+extends: existence
+message: "'%s' points at something this text never names."
+level: warning
+nonword: true
+tokens:
+  - '^(?:[A-Z][a-z]+ )(?:it|them|its)\b'
+  - '^(?:It|They|Its|Their)\b'
+
+tests:
+  - name: fires
+    input: |
+      Start it when it looks right
+
+      It runs at 9 AM.
+    want: |
+      1:1:ProductText.LoosePointer:'Start it' points at something this text never names.
+      3:1:ProductText.LoosePointer:'It' points at something this text never names.
+  - name: clean
+    input: |
+      Start the task when the plan looks right
+    want: ""

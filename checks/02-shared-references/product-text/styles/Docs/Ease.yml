@@ -1,0 +1,21 @@
+# Words that tell a reader the step is easy. They add nothing, and sting when it isn't.
+extends: existence
+message: "'%s' adds nothing for someone who is stuck. Leave it out."
+level: warning
+ignorecase: true
+tokens:
+  - simply
+  - obviously
+  - of course
+  - just (?:add|call|click|delete|import|pass|run|set|use)
+
+tests:
+  - name: fires
+    input: |
+      Simply pass a label.
+    want: |
+      1:1:Docs.Ease:'Simply' adds nothing for someone who is stuck. Leave it out.
+  - name: clean
+    input: |
+      The badge sits just after the title.
+    want: ""

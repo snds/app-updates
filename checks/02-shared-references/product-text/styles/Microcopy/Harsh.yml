@@ -1,0 +1,29 @@
+# Words from a compiler or a courtroom. They alarm a reader who did nothing
+# wrong, and a plainer word says the same thing.
+extends: substitution
+message: "Use '%s' instead of '%s'."
+link: https://design-system.service.gov.uk/components/error-message/
+level: warning
+ignorecase: true
+matchcase: true
+action:
+  name: replace
+swap:
+  illegal: unsupported
+  abort: cancel
+  aborted: canceled
+  aborting: canceling
+  fatal error: error
+  catastrophic failure: failure
+
+tests:
+  - name: fires
+    input: |
+      Illegal character in file name. The upload was aborted.
+    want: |
+      1:1:Microcopy.Harsh:Use 'Unsupported' instead of 'Illegal'.
+      1:48:Microcopy.Harsh:Use 'canceled' instead of 'aborted'.
+  - name: clean
+    input: |
+      File names can't contain a slash. The upload was canceled.
+    want: ""

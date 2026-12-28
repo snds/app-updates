@@ -1,0 +1,25 @@
+# An error that says something failed and stops there. Tell the reader what
+# happened, if you know, and what to do next.
+extends: existence
+message: "'%s' doesn't say what to do next. Add the next step: what to check, or what to try."
+link: https://www.nngroup.com/articles/error-message-guidelines/
+level: warning
+nonword: true
+raw:
+  - '(?i)\b(?:an? (?:unknown |unexpected |internal )?error (?:has )?occurred|something went wrong|an? (?:unknown|unexpected) error|oops|whoops|uh[- ]oh)[^.!?]*[.!?]*\s*$'
+
+tests:
+  - name: fires
+    format: json
+    view: I18n
+    input: |
+      {"errors": {"save": "An error occurred.", "load": "Something went wrong while loading."}}
+    want: |
+      1:22:Microcopy.Vague:'An error occurred.' doesn't say what to do next. Add the next step: what to check, or what to try.
+      1:52:Microcopy.Vague:'Something went wrong while loading.' doesn't say what to do next. Add the next step: what to check, or what to try.
+  - name: clean
+    format: json
+    view: I18n
+    input: |
+      {"errors": {"save": "Couldn't save the file. Check your connection and try again."}}
+    want: ""

@@ -1,0 +1,31 @@
+# The system's own rule read aloud. Tell the reader what to do instead.
+extends: existence
+message: "'%s' states the system's rule. Tell the reader what to do: 'Add at least one step.'"
+level: error
+nonword: true
+tokens:
+  - '^(?:A|An|Every|Each|One) \w+(?: \w+)? (?:needs?|has to|must|requires?)\b'
+  - '(?:^|(?<=[.!?] ))Nothing (?!is|was|has|will|can)\w+s\b(?=[^.!?\n]*\b(?:until|unless)\b)'
+  - '\bunless (?:they|it) (?:names?|says?|asks?)\b'
+
+tests:
+  - name: fires
+    input: |
+      A plan needs one step.
+
+      Every new project requires an owner.
+
+      Nothing uses a repo until it has an account.
+
+      Tasks start in an empty folder unless they name one.
+    want: |
+      1:1:ProductText.RuleVoice:'A plan needs' states the system's rule. Tell the reader what to do: 'Add at least one step.'
+      3:1:ProductText.RuleVoice:'Every new project requires' states the system's rule. Tell the reader what to do: 'Add at least one step.'
+      5:1:ProductText.RuleVoice:'Nothing uses' states the system's rule. Tell the reader what to do: 'Add at least one step.'
+      7:32:ProductText.RuleVoice:'unless they name' states the system's rule. Tell the reader what to do: 'Add at least one step.'
+  - name: clean
+    input: |
+      Add at least one step.
+
+      Nothing is sent until you post it.
+    want: ""

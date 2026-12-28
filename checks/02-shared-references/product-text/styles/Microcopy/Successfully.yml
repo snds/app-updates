@@ -1,0 +1,27 @@
+# "Saved" already says it worked. "Successfully" is the word the reader skips.
+extends: existence
+message: "Drop 'successfully'; the verb already says it worked."
+level: suggestion
+nonword: true
+action:
+  name: edit
+  params:
+    - [regex, '^\s*[Ss]uccessfully\s*', '']
+    - [capitalize]
+tokens:
+  - '\bSuccessfully\s+\w+'
+  # The space before goes, never the one after, so no two words are joined.
+  - '\s+successfully\b(?=\s+\w|[.!?,;:]|\s*\z)'
+
+tests:
+  - name: fires
+    input: |
+      Your file was successfully uploaded. Successfully saved. Sent successfully.
+    want: |
+      1:14:Microcopy.Successfully:Drop 'successfully'; the verb already says it worked.
+      1:38:Microcopy.Successfully:Drop 'successfully'; the verb already says it worked.
+      1:62:Microcopy.Successfully:Drop 'successfully'; the verb already says it worked.
+  - name: clean
+    input: |
+      Your file was uploaded. Saved. Sent.
+    want: ""

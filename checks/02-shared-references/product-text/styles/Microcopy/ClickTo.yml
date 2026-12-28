@@ -1,0 +1,33 @@
+# "Click here to reset your password" is "Reset your password" with a
+# gesture in front of it. Start with the action.
+extends: existence
+message: "Start with the action: '%s' should be '%s'."
+link: https://www.w3.org/QA/Tips/noClickHere
+level: warning
+nonword: true
+action:
+  name: edit
+  params:
+    # Mid-sentence, a space is left in front so that `capitalize` finds no
+    # letter to raise; the space itself is trimmed.
+    - [regex, '^(?:click|tap|press)(?: here| the button)? to\s+', ' ']
+    - [regex, '^(?:Click|Tap|Press)(?: here| the button)? to\s+', '']
+    - [capitalize]
+tokens:
+  - '\b(?:[Cc]lick|[Tt]ap|[Pp]ress)(?: here| the button)? to \w+'
+
+tests:
+  - name: fires
+    input: |
+      Click here to reset your password.
+    want: |
+      1:1:Microcopy.ClickTo:Start with the action: 'Click here to reset' should be 'Reset'.
+  - name: mid-sentence
+    input: |
+      You can click here to open it.
+    want: |
+      1:9:Microcopy.ClickTo:Start with the action: 'click here to open' should be 'open'.
+  - name: clean
+    input: |
+      Reset your password.
+    want: ""

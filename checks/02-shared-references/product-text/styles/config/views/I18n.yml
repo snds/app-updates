@@ -1,0 +1,21 @@
+# Every string in an i18n JSON or YAML file, read once: a `label` when its key
+# or its parent map names a control, and a `message` otherwise.
+engine: dasel
+scopes:
+  # A control key, at any depth.
+  - name: label
+    expr: 'search((typeOf($this) == "string") && (toString($key) =~ r/(?:^|[._-])(?i:button|btn|cta|action|label|menu|tab|title|heading|link)s?$|[a-z0-9](?:Button|Btn|Cta|CTA|Action|Label|Menu|Tab|Title|Heading|Link)s?$/))'
+
+  # Any other key directly inside a control group.
+  - name: label
+    expr: 'search((typeOf($this) == "map") && (toString($key) =~ r/^(?i:buttons|actions|labels|menus?|tabs|nav|navigation|links|titles|ctas)$/)).map(entries()).flatten().filter((typeOf(value) == "string") && (key !~ r/(?:^|[._-])(?i:button|btn|cta|action|label|menu|tab|title|heading|link)s?$|[a-z0-9](?:Button|Btn|Cta|CTA|Action|Label|Menu|Tab|Title|Heading|Link)s?$/)).map(value)'
+
+  # The rest: top-level strings, strings in any other map, and list items.
+  - name: message
+    expr: 'entries().filter((typeOf(value) == "string") && (key !~ r/(?:^|[._-])(?i:button|btn|cta|action|label|menu|tab|title|heading|link)s?$|[a-z0-9](?:Button|Btn|Cta|CTA|Action|Label|Menu|Tab|Title|Heading|Link)s?$/)).map(value)'
+
+  - name: message
+    expr: 'search((typeOf($this) == "map") && (toString($key) !~ r/^(?i:buttons|actions|labels|menus?|tabs|nav|navigation|links|titles|ctas)$/)).map(entries()).flatten().filter((typeOf(value) == "string") && (key !~ r/(?:^|[._-])(?i:button|btn|cta|action|label|menu|tab|title|heading|link)s?$|[a-z0-9](?:Button|Btn|Cta|CTA|Action|Label|Menu|Tab|Title|Heading|Link)s?$/)).map(value)'
+
+  - name: message
+    expr: 'search((typeOf($this) == "string") && (typeOf($key) == "int"))'

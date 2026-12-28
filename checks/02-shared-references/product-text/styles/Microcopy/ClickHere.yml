@@ -1,0 +1,20 @@
+# "Click here" names the gesture, not the destination, and is wrong on a
+# touch screen. Make the link or button the name of what it does.
+extends: existence
+message: "'%s' says where to click, not what happens. Name the action in the link or button."
+link: https://www.w3.org/QA/Tips/noClickHere
+level: warning
+ignorecase: true
+tokens:
+  - '(?:click|tap) here(?! to\b)'
+
+tests:
+  - name: fires
+    input: |
+      Forgot your password? Click here.
+    want: |
+      1:23:Microcopy.ClickHere:'Click here' says where to click, not what happens. Name the action in the link or button.
+  - name: clean
+    input: |
+      Forgot your password? [Reset it](https://example.com/reset).
+    want: ""

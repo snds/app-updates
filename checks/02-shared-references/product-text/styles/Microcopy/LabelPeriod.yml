@@ -1,0 +1,27 @@
+# A label is a name, not a sentence, so it takes no period. An ellipsis
+# and a question mark are left alone.
+extends: existence
+message: "A label doesn't end with a period."
+link: https://learn.microsoft.com/en-us/windows/apps/design/style/writing-style
+level: warning
+scope: label
+nonword: true
+action:
+  name: remove
+raw:
+  - '(?<!\.)\.\s*$'
+
+tests:
+  - name: fires
+    format: json
+    view: I18n
+    input: |
+      {"tabs": {"billing": "Billing details."}}
+    want: |
+      1:38:Microcopy.LabelPeriod:A label doesn't end with a period.
+  - name: clean
+    format: json
+    view: I18n
+    input: |
+      {"tabs": {"billing": "Billing details", "more": "More options..."}, "saved": "Your changes are saved."}
+    want: ""

@@ -1,0 +1,20 @@
+# The makers' own references. A project adds its people and decision names in product_docs.team.
+extends: existence
+message: "'%s' is a note between the makers. A reader can't look it up."
+level: warning
+ignorecase: true
+nonword: true
+tokens:
+  - '\bframework\s+\d+\b'
+  - '\bruling\b'
+
+tests:
+  - name: fires
+    input: |
+      The families come from framework 09.
+    want: |
+      1:24:Docs.TeamNotes:'framework 09' is a note between the makers. A reader can't look it up.
+  - name: clean
+    input: |
+      Works with any framework. Use a rule between groups.
+    want: ""

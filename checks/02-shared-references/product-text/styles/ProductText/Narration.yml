@@ -1,0 +1,23 @@
+# Text that tells readers what they do, the way one agent briefs another.
+extends: existence
+message: "'%s' tells the reader what they do. Name the control or the result instead."
+level: error
+nonword: true
+tokens:
+  - '(?:^|(?<=[.!?] ))You (?:check|review|approve|decide|pick|choose|confirm|watch|answer|read|get|see|start)\b'
+
+tests:
+  - name: fires
+    input: |
+      You check the plan before it starts, and review the changes.
+
+      Made for teams. You approve each step.
+    want: |
+      1:1:ProductText.Narration:'You check' tells the reader what they do. Name the control or the result instead.
+      3:17:ProductText.Narration:'You approve' tells the reader what they do. Name the control or the result instead.
+  - name: clean
+    input: |
+      You can review filtered notifications separately
+
+      Before you leave, you must choose a new admin.
+    want: ""
