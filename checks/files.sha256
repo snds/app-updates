@@ -1,4 +1,4 @@
-fc7969492eb0947179270bd0540c73b4928c32b7b497c9305b07e8735691b7db  .github/actions/local-ci-gate/action.yml
+ad33677f4d32625e10fff63eed7211e58f7dcc6bed94b3aa9a53278892bb8da6  .github/actions/local-ci-gate/action.yml
 a772e57e3257fffaa1327f6ab736ed249c718f69a26303d796fe7b178c87dddc  .github/actions/product-docs/action.yml
 537849354e4e2ee41048e12dfcee8d45b325aeae7ac58890390b6a19ae41de96  .github/actions/review-harness/action.yml
 237a414bac11304641a363b6df3a4a3c01759fd32362cfd305470b922ac90a48  checks/02-shared-references/product-text/.vale.ini
@@ -35,7 +35,7 @@ aaa95d6f31b680af43a02356406839be8d5d9e8ae81c3213ee37d6ce1026eb7f  checks/02-shar
 4244979a136bc5dff0b786edc90da0b49d7eb02005ab3e282339302eb9dff676  checks/02-shared-references/product-text/styles/config/views/I18n.yml
 7d1de905cbe761c1cc456b028049e9a871292be2448e203c901f74f83d6f2b67  checks/02-shared-references/review-harness.json
 000bb5bc6a4e058cde83cd348ffd2e86b50358b68d4bdc1e1c55136b5d3eaf98  checks/09-tools/agent-setup-scan.py
-2cb58795d30bfdbe843a71e37f7878d29ce7bfed21cbc41fd06849c0255c756c  checks/09-tools/local-ci-gate.py
+161ec7a5acd105a43275f74c6b0b98a1e0811241e29295dbbd9ca411e8679256  checks/09-tools/local-ci-gate.py
 5642658bc9c5ae5882f5f36abb780f998fa61ae33239ff9e05296d40a72c8ab3  checks/09-tools/new-deps-check.py
 dd188383ff6ae5d4b655ceea105ce4d5ee65abcad62b29a6dde2c61e95ff8935  checks/09-tools/pictures-check.py
 02c511257689fb38c3906ef03504e9cb727dc8c807b01b3e9e41163e39cad669  checks/09-tools/product-docs-check.py
