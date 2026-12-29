@@ -1,0 +1,9 @@
+# Protected places. A change to one of these needs Sean's approval; everything else merges when its checks pass.
+# GitHub enforces it with the repo rule "Protected places" (a code owner's review). In this file the last match wins,
+# and a line with no owner takes a path back out.
+#
+# This repo holds the checks and the updater that the other apps trust, so all of it is protected except its docs.
+* @snds
+*.md
+/AGENTS.md @snds
+/CLAUDE.md @snds
