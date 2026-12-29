@@ -240,3 +240,4 @@ cargo test --features tauri,update-test,test-runtime
 ```
 
 The host helper's own checks are in [host-helper/README.md](host-helper/README.md#checks).
+
