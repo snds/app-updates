@@ -2,6 +2,9 @@
 # machines already pass this commit's checks on that system (a green `local-ci/<os>` status that the
 # owner posted)? Its output `covered` is "true" or "false", and any doubt is "false". It only reads
 # commit statuses, so the job needs `statuses: read` and nothing more.
+# With `claim-wait` it waits for a machine: that many seconds for one to claim the commit, then up to
+# `finish-wait` for its result. The job it guards must use `if: !cancelled() && ... != 'true'`, so that a
+# broken gate leads to a run and never to a skip.
 name: local-ci-gate
 description: Says whether a green local-ci/<os> commit status already covers this commit, so CI can skip that system's job.
 inputs:
@@ -12,6 +15,14 @@ inputs:
     description: The commit to ask about (default the workflow's commit)
     required: false
     default: ""
+  claim-wait:
+    description: Seconds to give a machine to claim the commit (0 asks once and doesn't wait)
+    required: false
+    default: "0"
+  finish-wait:
+    description: Seconds after the claim to wait for the result
+    required: false
+    default: "900"
 outputs:
   covered:
     description: '"true" when a machine already passed this commit on that system'
@@ -25,7 +36,9 @@ runs:
         LC_TOOL: ${{ github.action_path }}/../../../checks/09-tools/local-ci-gate.py
         LC_OS: ${{ inputs.os }}
         LC_SHA: ${{ inputs.sha || github.event.pull_request.head.sha || github.sha }}
+        LC_CLAIM: ${{ inputs.claim-wait }}
+        LC_FINISH: ${{ inputs.finish-wait }}
         LC_REPO: ${{ github.repository }}
         GH_TOKEN: ${{ github.token }}
       # A question that fails leaves `covered` false or empty, so the job it guards still runs.
-      run: python3 "$LC_TOOL" --repo "$LC_REPO" --sha "$LC_SHA" --os "$LC_OS" || true
+      run: python3 "$LC_TOOL" --repo "$LC_REPO" --sha "$LC_SHA" --os "$LC_OS" --claim-wait "$LC_CLAIM" --finish-wait "$LC_FINISH" || true
